@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Đếm ngược đến các ngày lễ Việt Nam theo thời gian thực. Xem còn bao nhiêu ngày, ngày làm việc đến kỳ nghỉ lễ tiếp theo." />
+  <meta name="theme-color" content="#C8102E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Lễ VN" />
+  <title>Đếm Ngược Lễ Việt Nam</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Skeleton -->
+<div id="skeleton" class="skeleton-screen">
+  <div class="sk-header"></div>
+  <div class="sk-hero"></div>
+  <div class="sk-cards">
+    <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
+  </div>
+</div>
+
+<div id="app" class="app" style="opacity:0;pointer-events:none;">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="flag-icon" aria-hidden="true">
+          <div class="flag-bg"><div class="flag-star">★</div></div>
+        </div>
+        <div class="header-titles">
+          <span class="header-main-title">Lễ Việt Nam</span>
+          <span class="header-sub" id="live-clock"></span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-btn" title="Đổi giao diện">
+          <span class="material-symbols-rounded" id="theme-icon">dark_mode</span>
+        </button>
+        <button class="icon-btn" id="lang-btn" title="EN/VI">
+          <span class="lang-label" id="lang-label">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO: Next Holiday Countdown -->
+    <section class="hero-section" id="hero-section">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <span class="material-symbols-rounded">celebration</span>
+          <span id="hero-eyebrow-text">Kỳ nghỉ tiếp theo</span>
+        </div>
+        <h1 class="hero-holiday-name" id="hero-name">...</h1>
+        <p class="hero-holiday-date" id="hero-date"></p>
+
+        <!-- Big countdown -->
+        <div class="countdown-display" id="countdown-display">
+          <div class="countdown-unit" id="cd-days">
+            <div class="countdown-digits" id="cd-days-val">00</div>
+            <div class="countdown-label" data-i18n="days">Ngày</div>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-unit" id="cd-hours">
+            <div class="countdown-digits" id="cd-hours-val">00</div>
+            <div class="countdown-label" data-i18n="hours">Giờ</div>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-unit" id="cd-mins">
+            <div class="countdown-digits" id="cd-mins-val">00</div>
+            <div class="countdown-label" data-i18n="minutes">Phút</div>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-unit" id="cd-secs">
+            <div class="countdown-digits" id="cd-secs-val">00</div>
+            <div class="countdown-label" data-i18n="seconds">Giây</div>
+          </div>
+        </div>
+
+        <!-- Work days badge -->
+        <div class="workday-badge" id="workday-badge">
+          <span class="material-symbols-rounded">work</span>
+          <span id="workday-text"></span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-labels">
+          <span id="prev-holiday-label"></span>
+          <span id="next-holiday-label"></span>
+        </div>
+      </div>
+      <!-- Decorative -->
+      <div class="hero-deco" aria-hidden="true">
+        <div class="deco-circle deco-c1"></div>
+        <div class="deco-circle deco-c2"></div>
+        <div class="deco-star deco-s1">★</div>
+        <div class="deco-star deco-s2">★</div>
+        <div class="deco-star deco-s3">★</div>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-section">
+      <div class="stats-inner">
+        <div class="stat-card">
+          <span class="material-symbols-rounded stat-icon">event_available</span>
+          <div class="stat-body">
+            <div class="stat-value" id="stat-holidays-year">12</div>
+            <div class="stat-label" data-i18n="holidaysThisYear">Ngày lễ năm nay</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="material-symbols-rounded stat-icon">beach_access</span>
+          <div class="stat-body">
+            <div class="stat-value" id="stat-days-off">0</div>
+            <div class="stat-label" data-i18n="daysOffRemaining">Ngày nghỉ còn lại</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="material-symbols-rounded stat-icon">check_circle</span>
+          <div class="stat-body">
+            <div class="stat-value" id="stat-passed">0</div>
+            <div class="stat-label" data-i18n="holidaysPassed">Đã qua</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Year selector & filter -->
+    <section class="list-section">
+      <div class="list-header">
+        <h2 class="section-title" data-i18n="allHolidays">Tất cả ngày lễ</h2>
+        <div class="list-controls">
+          <button class="year-btn" id="prev-year-btn">
+            <span class="material-symbols-rounded">chevron_left</span>
+          </button>
+          <span class="year-display" id="year-display">2025</span>
+          <button class="year-btn" id="next-year-btn">
+            <span class="material-symbols-rounded">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Holiday Cards List -->
+      <div class="holiday-list" id="holiday-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-note" data-i18n="footerNote">Dữ liệu dựa trên lịch nghỉ lễ nhà nước Việt Nam.</p>
+    <p class="footer-credit">trongsigmaprovip · Claude (Anthropic)</p>
+  </footer>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
